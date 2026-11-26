@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedbacks | Programa de Fidelidade</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header><button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
+        <h1>Programa de Fidelidade</h1><span class="header-space"></span>
+    </header>
+    <div class="layout">
+        <aside id="menu">
+            <button onclick="sair()">Sair / Trocar usuário</button>
+            <button onclick="showScreen('cadastro')">Cadastro de cliente</button>
+            <button class="menu-cliente" onclick="showScreen('cliente')">Área do cliente</button>
+            <button class="menu-gerente" onclick="showScreen('gerente')">Área do gerente</button>
+            <button class="menu-cliente" onclick="showScreen('brindes')">Brindes</button>
+            <button class="menu-cliente" onclick="showScreen('configuracoes')">Minha conta</button>
+            <button onclick="showScreen('feedbacks')">Feedbacks</button>
+            <button onclick="showScreen('compras')">Compras</button>
+            <button onclick="showScreen('contato')">Formas de contato</button>
+        </aside>
+        <main class="content">
+            <section class="screen active" id="feedbacks">
+                <div class="green-card">
+                    <div class="title-strip">Feedbacks</div>
+                    <div class="box">
+                        <h3>Feedbacks dos clientes</h3>
+                        <div id="listaFeedbacks"></div>
+                        <form class="box hidden feedback-form" id="formEditarFeedback">
+                            <h3>Editar meu feedback</h3>
+                            <textarea class="field" id="feedbackEdicaoTexto" required
+                                placeholder="Atualize seu feedback"></textarea>
+                            <button type="submit">Salvar alterações</button>
+                            <button class="muted-btn" type="button" onclick="cancelarEdicaoFeedback()">Cancelar</button>
+                        </form>
+                        <button onclick="voltarTela()">Voltar</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer>Programa de Fidelidade de Clientes</footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

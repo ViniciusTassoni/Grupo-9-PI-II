@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar brindes | Programa de Fidelidade</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header><button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
+        <h1>Programa de Fidelidade</h1><span class="header-space"></span>
+    </header>
+    <div class="layout">
+        <aside id="menu">
+            <button onclick="sair()">Sair / Trocar usuário</button>
+            <button onclick="showScreen('cadastro')">Cadastro de cliente</button>
+            <button class="menu-cliente" onclick="showScreen('cliente')">Área do cliente</button>
+            <button class="menu-gerente" onclick="showScreen('gerente')">Área do gerente</button>
+            <button class="menu-cliente" onclick="showScreen('brindes')">Brindes</button>
+            <button class="menu-cliente" onclick="showScreen('configuracoes')">Minha conta</button>
+            <button onclick="showScreen('feedbacks')">Feedbacks</button>
+            <button onclick="showScreen('compras')">Compras</button>
+            <button onclick="showScreen('contato')">Formas de contato</button>
+        </aside>
+        <main class="content">
+            <section class="screen active" id="gerenciarBrindes">
+                <div class="green-card">
+                    <div class="title-strip">Programa de fidelidade de clientes</div>
+                    <div class="sub-title">Área do gerente - Brindes</div>
+                    <div class="box">
+                        <h3>Editar / adicionar brinde</h3>
+                        <form class="form-grid" id="formBrinde">
+                            <input name="id" type="hidden" />
+                            <label>Nome do brinde
+                                <input name="nome" placeholder="Ex.: Caixa de castanhas" required="" />
+                            </label>
+                            <label>Valor em pontos
+                                <input min="1" name="pontos" placeholder="100" required="" type="number" />
+                            </label>
+                            <label class="full">Descrição
+                                <input name="descricao" placeholder="Descreva o brinde" required="" />
+                            </label>
+                            <div class="full">
+                                <button type="submit">Salvar brinde</button>
+                                <button class="muted-btn" onclick="showScreen('gerente')" type="button">Voltar</button>
+                            </div>
+                        </form>
+                        <div id="brindesGerente"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer>Programa de Fidelidade de Clientes</footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

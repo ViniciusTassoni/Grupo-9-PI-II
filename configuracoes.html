@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha conta | Programa de Fidelidade</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header><button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
+        <h1>Programa de Fidelidade</h1><span class="header-space"></span>
+    </header>
+    <div class="layout">
+        <aside id="menu">
+            <button onclick="sair()">Sair / Trocar usuário</button>
+            <button onclick="showScreen('cadastro')">Cadastro de cliente</button>
+            <button class="menu-cliente" onclick="showScreen('cliente')">Área do cliente</button>
+            <button class="menu-gerente" onclick="showScreen('gerente')">Área do gerente</button>
+            <button class="menu-cliente" onclick="showScreen('brindes')">Brindes</button>
+            <button class="menu-cliente" onclick="showScreen('configuracoes')">Minha conta</button>
+            <button onclick="showScreen('feedbacks')">Feedbacks</button>
+            <button onclick="showScreen('compras')">Compras</button>
+            <button onclick="showScreen('contato')">Formas de contato</button>
+        </aside>
+        <main class="content">
+
+            <section id="configuracoes" class="screen active">
+                <div class="green-card">
+                    <div class="title-strip">Minha conta</div>
+                    <div class="box">
+                        <h3>Atualizar dados pessoais</h3>
+                        <form id="formConfiguracoes" class="form-grid">
+                            <label>Nome completo<input name="nome" disabled></label><label>Usuário<input name="usuario"
+                                    disabled></label>
+                            <label>E-mail<input name="email" type="email" required></label><label>Telefone<input
+                                    name="telefone" required></label>
+                            <div class="full">
+                                <h3>Alterar senha</h3>
+                            </div>
+                            <label>Senha atual<input name="senhaAtual" type="password"
+                                    placeholder="Informe sua senha atual"></label>
+                            <label>Nova senha<input name="novaSenha" type="password" minlength="4"
+                                    placeholder="Mínimo de 4 caracteres"></label>
+                            <label class="full">Confirmar nova senha<input name="confirmarSenha" type="password"
+                                    minlength="4"></label>
+                            <div class="full"><button type="submit" class="dark-btn">Salvar alterações</button>
+                                <button type="button" class="muted-btn" onclick="showScreen('cliente')">Voltar à área do
+                                    cliente</button>
+                            </div>
+                        </form>
+                        <div id="configMsg" class="notice"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer>Programa de Fidelidade de Clientes</footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

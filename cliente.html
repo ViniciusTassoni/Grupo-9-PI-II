@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do cliente | Programa de Fidelidade</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header><button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
+        <h1>Programa de Fidelidade</h1><span class="header-space"></span>
+    </header>
+    <div class="layout">
+        <aside id="menu">
+            <button onclick="sair()">Sair / Trocar usuário</button>
+            <button onclick="showScreen('cadastro')">Cadastro de cliente</button>
+            <button class="menu-cliente" onclick="showScreen('cliente')">Área do cliente</button>
+            <button class="menu-gerente" onclick="showScreen('gerente')">Área do gerente</button>
+            <button class="menu-cliente" onclick="showScreen('brindes')">Brindes</button>
+            <button class="menu-cliente" onclick="showScreen('configuracoes')">Minha conta</button>
+            <button onclick="showScreen('feedbacks')">Feedbacks</button>
+            <button onclick="showScreen('compras')">Compras</button>
+            <button onclick="showScreen('contato')">Formas de contato</button>
+        </aside>
+        <main class="content">
+            <section class="screen active" id="cliente">
+                <div class="green-card">
+                    <div class="title-strip">Bem-vindo(a), <span id="nomeCliente">Henri Braga</span>!</div>
+                    <div class="sub-title">Área do cliente</div>
+                    <div class="two-col">
+                        <div class="box">
+                            <h3>Suas informações</h3>
+                            <p>Data da última compra: <strong id="dataCompra">27/04/2026</strong></p>
+                            <p>Pontos acumulados: <strong class="points" id="pontosCliente">100</strong></p>
+                            <p id="emailCliente">E-mail: henri@gmail.com</p>
+                            <button class="muted-btn" onclick="abrirFormularioFeedback()">Adicionar feedback</button>
+                            <button class="muted-btn" onclick="showScreen('compras')">Compras agendadas</button>
+                            <button class="muted-btn" onclick="showScreen('contato')">Formas de contato</button>
+                        </div>
+                        <div class="box">
+                            <h3>Ações</h3>
+                            <button class="dark-btn" onclick="showScreen('brindes')">Resgatar brindes</button>
+                            <button class="dark-btn" onclick="alertaPromocao()">Alertas de promoções</button>
+                            <button class="dark-btn" onclick="showScreen('feedbacks')">Ver feedbacks</button>
+                        </div>
+                    </div>
+                    <div class="box hidden feedback-form" id="feedbackForm">
+                        <h3>Adicionar feedback</h3>
+                        <textarea class="field" id="feedbackTexto"
+                            placeholder="Conte como foi sua experiência"></textarea>
+                        <button onclick="salvarFeedback()">Enviar feedback</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer>Programa de Fidelidade de Clientes</footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

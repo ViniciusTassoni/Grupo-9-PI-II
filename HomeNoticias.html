@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notícias | Programa de Fidelidade de Clientes</title>
+    <link rel="stylesheet" href="css/StyleHome.css">
+</head>
+
+<body>
+    <header>
+        <a class="marqua" href="index.html">
+            <span class="logotipo">F</span>
+            <span>Programa de Fidelidade</span>
+        </a>
+        <nav aria-label="Menu principal">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="HomeContato.html">Entre em Contato</a>
+            <a class="nav-link" href="HomeAboutUs.html">Quem somos</a>            
+            <a class="nav-link active" href="HomeNoticias.html">Notícias</a>
+            <a class="nav-link" href="LogIn.html">Entrar</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="feed-noticias">
+            <div class="cabecalho-noticias">
+                <span class="titulo">Novidades e informações</span>
+                <h1 id="titulo-noticias">Notícias do programa</h1>
+                <p class="descricao">
+                    Acompanhe informações sobre o programa de fidelidade e as novidades do nosso site.
+                </p>
+            </div>
+
+            <!--
+                Container vazio: o JavaScript cria os artigos desta lista a partir
+                do array de notícias definido em js/noticias.js.
+            -->
+            <div class="lista-noticias"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Programa de Fidelidade de Clientes</p>
+    </footer>
+
+    <!-- Script externo responsável exclusivamente pela criação dos cards de notícias. -->
+    <script src="js/noticias.js" defer></script>
+</body>
+
+</html>

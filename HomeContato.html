@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato | Programa de Fidelidade de Clientes</title>
+    <link rel="stylesheet" href="css/StyleHome.css">
+</head>
+
+<body>
+    <header>
+        <a class="marqua" href="index.html">
+            <span class="logotipo">F</span>
+            <span>Programa de Fidelidade</span>
+        </a>
+        <nav aria-label="Menu principal">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link active" href="HomeContato.html">Entre em Contato</a>
+            <a class="nav-link" href="HomeAboutUs.html">Quem somos</a>            
+            <a class="nav-link" href="HomeNoticias.html">Notícias</a>
+            <a class="nav-link" href="configuracoes.html">Entrar</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contato">
+            <div class="contato-introducao">
+                <span class="titulo">Fale conosco</span>
+                <h1 id="titulo-contato">Envie sua mensagem.</h1>
+                <p class="descricao">
+                    Estamos à disposição para responder dúvidas e tratar assuntos relacionados ao programa de fidelidade.
+                </p>
+            </div>
+
+            <form id="formContatoPublico" class="formulario-contato" action="#" method="post">
+                <div class="campo-formulario">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome" autocomplete="name" required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="telefone">Número de telefone</label>
+                    <input type="tel" id="telefone" name="telefone" autocomplete="tel" required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="mensagem">Descrição breve</label>
+                    <textarea id="mensagem" name="mensagem" rows="5" placeholder="Conte brevemente sobre o assunto que deseja tratar"></textarea>
+                </div>
+
+                <button class="primary-button" type="submit">Enviar mensagem</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Programa de Fidelidade de Clientes</p>
+    </footer>
+
+    <script>
+        document.getElementById('formContatoPublico').addEventListener('submit', function (evento) {
+            evento.preventDefault();
+
+            const dadosFormulario = new FormData(evento.currentTarget);
+
+            console.log('Nova mensagem de contato:', {
+                nome: dadosFormulario.get('nome'),
+                email: dadosFormulario.get('email'),
+                telefone: dadosFormulario.get('telefone'),
+                mensagem: dadosFormulario.get('mensagem')
+            });
+        });
+    </script>
+</body>
+</html>

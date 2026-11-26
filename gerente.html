@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do gerente | Programa de Fidelidade</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header><button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
+        <h1>Programa de Fidelidade</h1><span class="header-space"></span>
+    </header>
+    <div class="layout">
+        <aside id="menu">
+            <button onclick="sair()">Sair / Trocar usuário</button>
+            <button onclick="showScreen('cadastro')">Cadastro de cliente</button>
+            <button class="menu-cliente" onclick="showScreen('cliente')">Área do cliente</button>
+            <button class="menu-gerente" onclick="showScreen('gerente')">Área do gerente</button>
+            <button class="menu-cliente" onclick="showScreen('brindes')">Brindes</button>
+            <button class="menu-cliente" onclick="showScreen('configuracoes')">Minha conta</button>
+            <button onclick="showScreen('feedbacks')">Feedbacks</button>
+            <button onclick="showScreen('compras')">Compras</button>
+            <button onclick="showScreen('contato')">Formas de contato</button>
+        </aside>
+        <main class="content">
+            <section class="screen active" id="gerente">
+                <div class="green-card">
+                    <div class="sub-title">Área do gerente</div>
+                    <div class="two-col">
+                        <div class="box">
+                            <div class="section-heading">
+                                <h3>Lista de clientes</h3>
+                                <input id="filtroCliente" oninput="renderClientes()" placeholder="Filtrar cliente" />
+                            </div>
+                            <div id="listaClientes"></div>
+                        </div>
+                        <div class="box">
+                            <h3>Cadastro e edição de brindes</h3>
+                            <button class="dark-btn" onclick="showScreen('gerenciarBrindes')">Adicionar / editar
+                                brindes</button>
+                            <h3 class="section-title">Mensagens automáticas e alertas de promoções</h3>
+                            <button class="dark-btn" onclick="mensagemAutomatica()">Mensagens automáticas</button>
+                            <button class="dark-btn" onclick="alertaPromocao()">Alertas de promoções</button>
+                            <h3 class="section-title">Consulta de feedbacks, compras e contatos</h3>
+                            <button class="dark-btn" onclick="showScreen('feedbacks')">Consultar feedbacks</button>
+                            <button class="dark-btn" onclick="showScreen('compras')">Consultar compras
+                                agendadas</button>
+                            <button class="dark-btn" onclick="showScreen('contato')">Consultar formas de
+                                contato</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer>Programa de Fidelidade de Clientes</footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

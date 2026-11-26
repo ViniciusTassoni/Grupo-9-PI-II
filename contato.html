@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formas de contato | Programa de Fidelidade</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header><button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
+        <h1>Programa de Fidelidade</h1><span class="header-space"></span>
+    </header>
+    <div class="layout">
+        <aside id="menu">
+            <button onclick="sair()">Sair / Trocar usuário</button>
+            <button onclick="showScreen('cadastro')">Cadastro de cliente</button>
+            <button class="menu-cliente" onclick="showScreen('cliente')">Área do cliente</button>
+            <button class="menu-gerente" onclick="showScreen('gerente')">Área do gerente</button>
+            <button class="menu-cliente" onclick="showScreen('brindes')">Brindes</button>
+            <button class="menu-cliente" onclick="showScreen('configuracoes')">Minha conta</button>
+            <button onclick="showScreen('feedbacks')">Feedbacks</button>
+            <button onclick="showScreen('compras')">Compras</button>
+            <button onclick="showScreen('contato')">Formas de contato</button>
+        </aside>
+        <main class="content">
+            <section class="screen active" id="contato">
+                <div class="green-card">
+                    <div class="title-strip">Formas de contato</div>
+                    <div class="box">
+                        <div id="contatoClienteView">
+                            <h3>Seus dados de contato</h3>
+                            <p>Nome: <strong id="contatoNome"></strong></p>
+                            <p>E-mail: <a href="#" id="contatoEmail"></a></p>
+                            <p>Telefone: <a href="#" id="contatoTelefone"></a></p>
+                            <h3>Atualizar meus contatos</h3>
+                            <form id="formContatoCliente" class="form-grid">
+                                <label class="full">E-mail
+                                    <input name="email" type="email" required autocomplete="email">
+                                </label>
+                                <label class="full">Telefone
+                                    <input name="telefone" type="tel" required autocomplete="tel">
+                                </label>
+                                <div class="full">
+                                    <button type="submit" class="dark-btn">Salvar meus contatos</button>
+                                </div>
+                            </form>
+                            <div id="contatoMsg" class="notice" role="status" aria-live="polite"></div>
+                        </div>
+                        <div class="hidden" id="contatoGerenteView">
+                            <h3>Consultar contato de cliente</h3>
+                            <label for="clienteContatoSelect">Selecione o cliente</label>
+                            <select id="clienteContatoSelect" onchange="atualizarContatoGerente()"></select>
+                            <div id="contatoGerenteDados"></div>
+                        </div>
+                        <button onclick="voltarTela()">Voltar</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer>Programa de Fidelidade de Clientes</footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

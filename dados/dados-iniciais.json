@@ -1,0 +1,50 @@
+{
+  "clientes": [
+    {
+      "nome": "Henri Braga",
+      "email": "henri@gmail.com",
+      "telefone": "(17) 99999-9999",
+      "usuario": "henri",
+      "senha": "1234",
+      "data": "27/04/2026",
+      "pontos": 100
+    }
+  ],
+  "brindes": [
+    {
+      "id": 1,
+      "nome": "Castanha de Caju Torrada",
+      "descricao": "100g de castanhas torradas salgadas",
+      "pontos": 100
+    },
+    {
+      "id": 2,
+      "nome": "Kit de produtos naturais",
+      "descricao": "Seleção de produtos naturais",
+      "pontos": 250
+    }
+  ],
+  "feedbacks": [
+    {
+      "nome": "Henri Braga",
+      "usuario": "henri",
+      "texto": "A castanha do Pará estava muito boa!",
+      "data": "25/11/2026"
+    }
+  ],
+  "compras": [
+    {
+      "cliente": "Henri Braga",
+      "produto": "Castanha do Pará"
+    },
+    {
+      "cliente": "Henri Braga",
+      "produto": "Orégano"
+    },
+    {
+      "cliente": "Henri Braga",
+      "produto": "Cacau 100%"
+    }
+  ],
+  "proximoId": 3
+}

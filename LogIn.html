@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso | Programa de Fidelidade</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header><button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menu">☰</button>
+        <h1>Programa de Fidelidade</h1><span class="header-space"></span>
+    </header>
+    <div class="layout">
+        <aside id="menu">
+            <button onclick="window.location.href='index.html'">Voltar para Home</button>
+            <button onclick="sair()">Sair / Trocar usuário</button>
+            <button onclick="showScreen('cadastro')">Cadastro de cliente</button>
+            <button class="menu-cliente" onclick="showScreen('cliente')">Área do cliente</button>
+            <button class="menu-gerente" onclick="showScreen('gerente')">Área do gerente</button>
+            <button class="menu-cliente" onclick="showScreen('brindes')">Brindes</button>
+            <button class="menu-cliente" onclick="showScreen('configuracoes')">Minha conta</button>
+            <button onclick="showScreen('feedbacks')">Feedbacks</button>
+            <button onclick="showScreen('compras')">Compras</button>
+            <button onclick="showScreen('contato')">Formas de contato</button>
+        </aside>
+        <main class="content">
+            <section class="screen active" id="login">
+                <div class="green-card">
+                    <div class="grid">
+                        <div class="box">
+                            <h3>Login do cliente</h3>
+                            <div class="user-icon">👤</div>
+                            <label for="loginCliente">Usuário</label>
+                            <input class="field" id="loginCliente" placeholder="Digite seu usuário" />
+                            <label for="senhaCliente">Senha</label>
+                            <input class="field" id="senhaCliente" placeholder="Digite sua senha" type="password" />
+                            <button class="dark-btn" onclick="entrar('cliente')">Entrar</button>
+                            <button class="muted-btn" onclick="showScreen('cadastro')">Cadastrar novo cliente</button>
+                            <p class="small">Acesse com seu usuário e senha cadastrados.</p>
+                        </div>
+                        <div class="box">
+                            <h3>Login do gerente</h3>
+                            <div class="user-icon">👤</div>
+                            <label for="loginGerente">Usuário</label>
+                            <input class="field" id="loginGerente" placeholder="Digite seu usuário" />
+                            <label for="senhaGerente">Senha</label>
+                            <input class="field" id="senhaGerente" placeholder="Digite sua senha" type="password" />
+                            <button class="dark-btn" onclick="entrar('gerente')">Entrar</button>
+                            <p class="small">Acesso administrativo.</p>
+                        </div>
+                    </div>
+                    <div class="notice" id="loginMsg"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer>Programa de Fidelidade de Clientes</footer>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
