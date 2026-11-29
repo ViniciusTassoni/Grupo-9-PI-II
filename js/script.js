@@ -39,7 +39,54 @@ function associarFeedbacksAosClientes(registro) {
   return registro;
 }
 
-// Carrega os dados do localStorage ou, caso nao existam/sejam invalidos, busca o JSON inicial.
+// Retorna uma cópia dos dados padrão caso o arquivo JSON não possa ser carregado.
+// Os objetos são criados novamente a cada chamada para evitar compartilhar dados mutáveis.
+function criarDadosIniciaisFallback() {
+  return {
+    clientes: [
+      {
+        nome: 'Henri Braga',
+        email: 'henri@gmail.com',
+        telefone: '(17) 99999-9999',
+        usuario: 'henri',
+        senha: '1234',
+        data: '27/04/2026',
+        pontos: 100
+      }
+    ],
+    brindes: [
+      {
+        id: 1,
+        nome: 'Castanha de Caju Torrada',
+        descricao: '100g de castanhas torradas salgadas',
+        pontos: 100
+      },
+      {
+        id: 2,
+        nome: 'Kit de produtos naturais',
+        descricao: 'Seleção de produtos naturais',
+        pontos: 250
+      }
+    ],
+    feedbacks: [
+      {
+        nome: 'Henri Braga',
+        usuario: 'henri',
+        texto: 'A castanha do Pará estava muito boa!',
+        data: '25/11/2026'
+      }
+    ],
+    compras: [
+      { cliente: 'Henri Braga', produto: 'Castanha do Pará' },
+      { cliente: 'Henri Braga', produto: 'Orégano' },
+      { cliente: 'Henri Braga', produto: 'Cacau 100%' }
+    ],
+    proximoId: 3
+  };
+}
+
+// Tenta carregar os dados salvos; se não existirem, busca o JSON inicial e,
+// se essa busca falhar, usa os dados de reserva definidos neste script.
 async function carregarDados() {
   try {
     const salvo = localStorage.getItem(STORAGE_KEY);
@@ -51,11 +98,16 @@ async function carregarDados() {
   } catch (e) {
     console.warn('Não foi possível ler os dados salvos; os dados iniciais serão carregados.', e);
   }
-  const resposta = await fetch('dados/dados-iniciais.json');
-  if (!resposta.ok) throw new Error(`Falha ao carregar os dados iniciais (HTTP ${resposta.status}).`);
-  const dadosIniciais = await resposta.json();
-  if (!validarDados(dadosIniciais)) throw new Error('O arquivo de dados iniciais possui um formato inválido.');
-  return associarFeedbacksAosClientes(dadosIniciais);
+  try {
+    const resposta = await fetch('dados/dados-iniciais.json');
+    if (!resposta.ok) throw new Error(`Falha ao carregar os dados iniciais (HTTP ${resposta.status}).`);
+    const dadosIniciais = await resposta.json();
+    if (!validarDados(dadosIniciais)) throw new Error('O arquivo de dados iniciais possui um formato inválido.');
+    return associarFeedbacksAosClientes(dadosIniciais);
+  } catch (e) {
+    console.warn('Não foi possível carregar o arquivo de dados iniciais; os dados de reserva do script serão usados.', e);
+    return associarFeedbacksAosClientes(criarDadosIniciaisFallback());
+  }
 }
 
 // Salva o estado atual da aplicacao no localStorage.
