@@ -39,6 +39,19 @@
                             <button class="dark-btn" onclick="entrar('cliente')">Entrar</button>
                             <button class="muted-btn" onclick="showScreen('cadastro')">Cadastrar novo cliente</button>
                             <p class="small">Acesse com seu usuário e senha cadastrados.</p>
+                            <details>
+                                <summary>Esqueci minha senha</summary>
+                                <form id="formRecuperarSenha">
+                                    <label for="usuarioRecuperacao">Usuário</label>
+                                    <input class="field" id="usuarioRecuperacao" name="usuario"
+                                        placeholder="Digite seu usuário" required />
+                                    <label for="novaSenhaRecuperacao">Nova senha</label>
+                                    <input class="field" id="novaSenhaRecuperacao" name="novaSenha"
+                                        placeholder="Digite sua nova senha" type="password" minlength="4" required />
+                                    <button class="dark-btn" type="submit">Redefinir senha</button>
+                                </form>
+                                <div class="notice" id="recuperacaoSenhaMsg" role="status"></div>
+                            </details>
                         </div>
                         <div class="box">
                             <h3>Login do gerente</h3>

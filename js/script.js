@@ -188,6 +188,28 @@ function entrar(tipo) {
   mostrarTela(tipoUsuario === 'gerente' ? 'gerente' : 'cliente');
 }
 
+// Permite redefinir a senha de demonstracao usando apenas o nome do usuario.
+document.getElementById('formRecuperarSenha')?.addEventListener('submit', function (evento) {
+  evento.preventDefault();
+  limparMensagem('recuperacaoSenhaMsg');
+  const form = evento.target;
+  const usuario = form.elements.usuario.value.trim();
+  const cliente = dados.clientes.find(c => c.usuario.toLowerCase() === usuario.toLowerCase());
+  if (!cliente) {
+    mostrarMensagem('recuperacaoSenhaMsg', 'Não encontramos um cliente com esse usuário.');
+    return;
+  }
+
+  const senhaAnterior = cliente.senha;
+  cliente.senha = form.elements.novaSenha.value;
+  if (!salvarDados()) {
+    cliente.senha = senhaAnterior;
+    return;
+  }
+  form.reset();
+  mostrarMensagem('recuperacaoSenhaMsg', 'Senha redefinida com sucesso. Você já pode entrar com a nova senha.');
+});
+
 // Finaliza a sessao atual e redireciona para a tela de login.
 function sair() {
   tipoUsuario = null; usuarioAtual = null;

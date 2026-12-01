@@ -47,9 +47,9 @@ const listaNoticias = document.querySelector('.lista-noticias');
 
 // Percorre o array e cria um elemento <article> para cada objeto noticia.
 noticias.forEach(noticia => {
-  // Cria o card e reaplica a classe visual utilizada anteriormente no HTML.
+  // Cria o card com a classe visual compartilhada.
   const card = document.createElement('article');
-  card.className = 'noticia-card';
+  card.className = 'card';
 
   // Cria a categoria da noticia.
   const categoria = document.createElement('span');
